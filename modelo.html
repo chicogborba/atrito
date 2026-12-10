@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAÍSCA-01 · 3D</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/landing.css" />
+  <style>
+    body.lp { overflow: hidden; }
+    #gl { position: fixed; inset: 0; }
+    .m-ui { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding: 18px; }
+    .m-hint { position: fixed; top: 64px; left: 0; right: 0; text-align: center; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #6d6c68; z-index: 5; }
+  </style>
+</head>
+<body class="lp">
+  <header class="lp-nav"><a class="lp-mark" href="/"><b>FAÍSCA-01</b><i>atrito</i></a><nav><a href="/">início</a><a href="/detalhes.html">montagem</a></nav></header>
+  <p class="m-hint">arraste pra girar · clique nas teclas, knobs e joystick pra tocar</p>
+  <div id="gl"></div>
+  <div class="m-ui">
+    <button class="lp-btn" type="button" data-demo><span class="lp-dot"></span><span data-demo-label>ouvir demo</span></button>
+    <button class="lp-btn ghost" type="button" data-t="explode">abrir</button>
+    <button class="lp-btn ghost" type="button" data-t="lid">tampa</button>
+    <button class="lp-btn ghost" type="button" data-t="top">de cima</button>
+  </div>
+  <script type="module" src="/src/modelo.js"></script>
+</body>
+</html>

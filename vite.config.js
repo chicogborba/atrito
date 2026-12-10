@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         detalhes: resolve(import.meta.dirname, 'detalhes.html'),
+        modelo: resolve(import.meta.dirname, 'modelo.html'),
         manual: resolve(import.meta.dirname, 'manual.html'),
       },
     },

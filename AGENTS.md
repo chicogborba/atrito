@@ -37,6 +37,7 @@ esquema elétrico interativo, manual de montagem e lista de compras com preço.
 | caminho | o quê |
 |---|---|
 | `index.html` · `src/landing.js` · `src/landing.css` | landing ultraminimalista: renders, demo, emulador, preço |
+| `modelo.html` · `src/modelo.js` | só o modelo 3D tocável, em tela cheia |
 | `detalhes.html` · `src/main.js` · `src/styles.css` | página completa: 3D tocável, montagem, esquema, lista de compras, custo |
 | `src/product/spec.js` | **fonte única**: medidas (mm), posições, pinos do ESP32, cabos, furos da tampa |
 | `src/product/wiring.js` | rotas 3D dos 57 fios (fitas no fundo ou pelo ar), furos das abraçadeiras, comprimento dos jumpers |
