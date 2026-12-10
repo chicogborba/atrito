@@ -11,17 +11,25 @@ const done = store.get('done', {});
 function render() {
   const fx = Number($('#fx').value) || USD_BRL, tax = (Number($('#tax').value) || 0) / 100, ship = Number($('#ship').value) || 0, kits = Math.max(1, Number($('#kits').value) || 1);
   let br = 0, lo = 0, hi = 0;
-  $('#rows').innerHTML = ALI.map((a) => {
+  const row = (a) => {
     const b = BOM.find((x) => x.id === BR_MAP[a.id]);
     const brPrice = b ? b.price * kits : 0; br += brPrice;
     const l = a.usd[0] * a.qty * kits * fx, h = a.usd[1] * a.qty * kits * fx; lo += l; hi += h;
     const mid = (l + h) / 2, cls = brPrice && mid < brPrice ? 'cheap' : 'dear';
-    return `<tr>
+    return { b, brPrice, l, h, html: `<tr>
       <td>${a.name}</td><td class="n">${a.qty * kits}×</td><td><small>${a.tip || '—'}</small></td>
-      <td class="n">${b ? `<a href="${b.store.url}" target="_blank" rel="noopener">${b.store.name} ↗</a><br>${brl(brPrice)}${b.checked ? ' ✓' : ' ~'}` : '—'}</td>
+      <td class="n">${b ? `<a href="${b.store.url}" target="_blank" rel="noopener">abrir ↗</a><br>${brl(brPrice)}${b.checked ? ' ✓' : ' ~'}` : '—'}</td>
       <td class="n"><a href="${ali_link(a.q)}" target="_blank" rel="noopener">buscar ↗</a><br><span class="${cls}">${brl(l)}–${brl(h)}</span><small>US$ ${a.usd[0]}–${a.usd[1]} /un.</small></td>
       <td><input type="checkbox" data-id="${a.id}" ${done[a.id] ? 'checked' : ''} /></td>
-    </tr>`;
+    </tr>` };
+  };
+  // agrupa pela loja brasileira: um carrinho por loja
+  const groups = new Map();
+  for (const a of ALI) { const b = BOM.find((x) => x.id === BR_MAP[a.id]); const k = b?.store.name || 'outros'; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); }
+  $('#rows').innerHTML = [...groups].map(([store, items]) => {
+    const rows = items.map(row);
+    const sb = rows.reduce((t, r) => t + r.brPrice, 0), sl = rows.reduce((t, r) => t + r.l, 0), sh = rows.reduce((t, r) => t + r.h, 0);
+    return `<tr class="grp"><td colspan="3"><b>${store}</b> <small>${items.length} ${items.length > 1 ? 'itens' : 'item'}</small></td><td><b>${brl(sb)}</b></td><td><small>${brl(sl)}–${brl(sh)}</small></td><td></td></tr>` + rows.map((r) => r.html).join('');
   }).join('');
   const shipBRL = ship * fx, aliLo = (lo + shipBRL) * (1 + tax), aliHi = (hi + shipBRL) * (1 + tax);
   $('#foot').innerHTML = `<tr><td colspan="3">total eletrônicos (${kits} kit${kits > 1 ? 's' : ''})</td><td>${brl(br)}</td><td>${brl(lo)}–${brl(hi)}<small>sem imposto e frete</small></td><td></td></tr>`;
