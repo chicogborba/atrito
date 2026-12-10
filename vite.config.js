@@ -10,6 +10,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         detalhes: resolve(import.meta.dirname, 'detalhes.html'),
         modelo: resolve(import.meta.dirname, 'modelo.html'),
+        compras: resolve(import.meta.dirname, 'compras.html'),
         manual: resolve(import.meta.dirname, 'manual.html'),
       },
     },
