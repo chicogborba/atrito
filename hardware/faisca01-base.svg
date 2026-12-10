@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- atrito · FAÍSCA-01 · base · acrílico cristal 3 mm · unidades em mm
+     vermelho #ff0000 = corte vetorial -->
+<svg xmlns="http://www.w3.org/2000/svg" width="184mm" height="104mm" viewBox="0 0 184 104">
+  <style>.cut{fill:none;stroke:#ff0000;stroke-width:0.05}</style>
+  <g id="corte">
+    <rect x="0" y="0" width="184" height="104" rx="6" ry="6" class="cut"/>
+    <circle cx="6" cy="6" r="1.7" class="cut"/>
+    <circle cx="178" cy="6" r="1.7" class="cut"/>
+    <circle cx="6" cy="98" r="1.7" class="cut"/>
+    <circle cx="178" cy="98" r="1.7" class="cut"/>
+  </g>
+</svg>

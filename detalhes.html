@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAÍSCA-01 by atrito</title>
+  <meta name="description" content="FAÍSCA-01 by atrito: gravador de 4 pistas de bolso: grave acordes, some camadas, mude os efeitos. Joystick MOOD com arpejo, 17 cabos numerados, zero solda." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="atrito"><span data-logo></span><b class="brand-model">FAÍSCA-01</b></a>
+    <nav class="nav-links">
+      <a href="#produto">produto</a>
+      <a href="#montagem">montagem</a>
+      <a href="#fotos">fotos</a>
+      <a href="#esquema">esquema</a>
+      <a href="#compras">lista de compras</a>
+    </nav>
+    <a class="nav-cta" href="#pedido">pedir <i></i></a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="word" class="hero-word" aria-label="FAÍSCA-01 by atrito"></canvas>
+      <div class="hero-foot">
+        <p class="hero-lock"><b>FAÍSCA-01</b><span class="serif">by atrito</span></p>
+        <div class="hero-side"><p class="mono">grave um acorde, some outro por cima · 4 pistas · 100% sem solda</p><div class="hero-btns"><button class="btn btn-ghost" type="button" data-demo>ouvir demo</button><button class="btn btn-emu" type="button" data-emu>tocar agora <span>tela cheia</span></button></div></div>
+      </div>
+    </section>
+
+    <section class="product grid" id="produto">
+      <div class="cell stage-cell">
+        <div class="stage" id="gl"></div>
+        <div class="stage-tools">
+          <button class="tag" data-toggle="explode" aria-pressed="false">abrir</button>
+          <button class="tag" data-toggle="lid" aria-pressed="true">tampa</button>
+          <button class="tag" data-toggle="top" aria-pressed="false">de cima</button>
+        </div>
+        <p class="stage-hint mono">REC e toque os acordes: a pista grava e repete · arraste o joystick (clique = arpejo)</p>
+      </div>
+      <aside class="cell spec">
+        <h1 class="dot">FAÍSCA-01</h1>
+        <p class="by serif">by atrito</p>
+        <p class="serif lead">Grave um acorde, some outro, faça uma música — sem saber teoria nenhuma.</p>
+        <dl class="specs">
+          <div><dt>gravar</dt><dd>4 pistas de 2 compassos · gire PISTA, aperte REC e toque: ela grava, repete, e a próxima já fica escolhida · knob PISTA: toque = mudo, segure = apaga</dd></div>
+          <div><dt>cada pista</dt><dd>timbre próprio (piano, baixo, pad, sino, 8-bit, acid, saw) · efeito próprio no knob EFEITO (eco, filtro, sweep, gate, drive, lo-fi, reverb, pump) · clique no joystick passa pelos modos de arpejo (sobe, desce, vai-e-volta, aleatório, lento, stab)</dd></div>
+          <div><dt>joystick</dt><dd>empurre pra mudar a cor do acorde (sétima, nona, sus…)</dd></div>
+          <div><dt>tela e knobs</dt><dd>a tela mostra as 4 pistas e a agulha · knob TEMPO: aperte pra girar tempo, volume, som da pista ou estilo da bateria (pop, lofi, bossa, house, techno, electro, dnb) · segure PLAY: liga e desliga a bateria</dd></div>
+          <div><dt>materiais</dt><dd>base de alumínio escovado · tampa de acrílico fumê com legendas brancas · suportes de acrílico preto · colunas de latão · knobs de alumínio</dd></div>
+          <div><dt>tamanho</dt><dd data-size></dd></div>
+          <div><dt>montagem</dt><dd data-wires></dd></div>
+          <div><dt>peças</dt><dd data-total></dd></div>
+        </dl>
+        <div class="buy">
+          <b class="price" data-price></b>
+          <button class="btn btn-ghost" type="button" data-emu>tocar</button>
+          <a class="btn" href="#pedido">pedir</a>
+        </div>
+      </aside>
+      <div class="cell play" id="play"></div>
+      <p class="cell keys mono">teclado: <kbd>A</kbd>–<kbd>J</kbd> acordes · <kbd>1</kbd>–<kbd>4</kbd> pistas (de novo = mudo) · <kbd>R</kbd> rec · <kbd>espaço</kbd> play · <kbd>Q</kbd> som · <kbd>B</kbd> batida · setas = joystick · <kbd>E</kbd> arpejo · <kbd>,</kbd><kbd>.</kbd> efeito · <kbd>X</kbd> troca efeito · <kbd>T</kbd> troca o que o knob tempo gira · <kbd>[</kbd><kbd>]</kbd> tempo · <kbd>−</kbd><kbd>=</kbd> volume</p>
+    </section>
+
+    <section class="gallery" id="fotos" aria-label="Renders do FAÍSCA-01">
+      <header class="sec-head"><p class="mono">renders · Blender Cycles</p><h2 class="serif">Alumínio, acrílico fumê, latão.</h2></header>
+      <div class="gal-grid">
+        <figure class="g-wide"><img src="/renders/faisca_estudio_heroi.jpg" alt="FAÍSCA-01 em estúdio claro, vista de três quartos" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/renders/faisca_madeira_heroi.jpg" alt="FAÍSCA-01 sobre mesa de madeira escura" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/renders/faisca_madeira_fios.jpg" alt="Detalhe do ESP32 e dos cabos numerados" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/renders/faisca_estudio_acordes.jpg" alt="Detalhe das teclas de acorde e da pauta impressa" loading="lazy" decoding="async" /></figure>
+        <figure><img src="/renders/faisca_terracota_lateral.jpg" alt="FAÍSCA-01 de lado em fundo terracota" loading="lazy" decoding="async" /></figure>
+        <figure class="g-wide"><img src="/renders/faisca_estudio_de_cima.jpg" alt="FAÍSCA-01 visto de cima" loading="lazy" decoding="async" /></figure>
+      </div>
+    </section>
+
+    <section class="assembly" id="montagem">
+      <header class="sec-head"><p class="mono">montagem · ~30 min · zero solda · sem impressão 3D</p><h2 class="serif">Encaixa, numera, toca.</h2></header>
+      <ol class="as-list" id="assembly"></ol>
+    </section>
+
+    <section class="wiring" id="esquema">
+      <header class="sec-head"><p class="mono">esquema elétrico</p><h2 class="serif">Um cabo, um número.</h2></header>
+      <div id="diagram"></div>
+    </section>
+
+    <section class="shop" id="compras">
+      <header class="sec-head"><p class="mono">lista de compras</p><h2 class="serif">Tudo daqui, em menos de 14 dias.</h2></header>
+      <div class="bom" id="bom"></div>
+      <div class="cost" id="cost"></div>
+      <div class="shop-notes" id="notes"></div>
+      <div class="shop-list" id="shoplist"></div>
+    </section>
+
+    <section class="order" id="pedido">
+      <header class="sec-head"><p class="mono">pedido</p><h2 class="serif">Ou receba o kit pronto.</h2></header>
+      <form class="order-form" id="orderForm" novalidate>
+        <label class="field"><span>nome</span><input name="name" autocomplete="name" /></label>
+        <label class="field"><span>cep</span><input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" /></label>
+        <button class="btn btn-wide" type="submit">pedir pelo whatsapp <b data-price></b></button>
+        <p class="form-msg mono" id="formMsg" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span data-logo></span>
+    <p class="serif">o atrito faz a faísca.</p>
+    <p class="mono">2026</p>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

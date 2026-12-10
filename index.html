@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FAÍSCA-01 · atrito</title>
+  <meta name="description" content="FAÍSCA-01 by atrito: gravador de 4 pistas de bolso. Grave um acorde, some outro por cima. Alumínio, acrílico fumê, zero solda." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Instrument+Serif:ital@1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/landing.css" />
+</head>
+<body class="lp">
+  <header class="lp-nav">
+    <a class="lp-mark" href="#top"><b>FAÍSCA-01</b><i>atrito</i></a>
+    <nav><a href="#tocar">tocar</a><a href="/detalhes.html">montagem</a><a href="#pedido">pedir</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="lp-hero">
+      <img src="/renders/faisca_estudio_heroi.jpg" alt="FAÍSCA-01 em estúdio claro" fetchpriority="high" />
+      <div class="lp-hero-txt">
+        <p class="lp-k">01 · gravador de 4 pistas</p>
+        <h1>Grave um acorde.<br />Some outro por cima.</h1>
+      </div>
+      <div class="lp-hero-act">
+        <button class="lp-btn" type="button" data-demo><span class="lp-dot"></span><span data-demo-label>ouvir demo</span></button>
+        <a class="lp-btn ghost" href="#tocar">tocar agora</a>
+      </div>
+    </section>
+
+    <ul class="lp-specs">
+      <li><b>4</b><span>pistas</span></li>
+      <li><b>7</b><span>acordes</span></li>
+      <li><b>8</b><span>efeitos</span></li>
+      <li><b>0</b><span>solda</span></li>
+    </ul>
+
+    <figure class="lp-img"><img src="/renders/faisca_madeira_heroi.jpg" alt="FAÍSCA-01 sobre madeira escura" loading="lazy" /></figure>
+    <p class="lp-line">Alumínio escovado. Acrílico fumê. Latão.</p>
+    <div class="lp-two">
+      <figure><img src="/renders/faisca_madeira_fios.jpg" alt="ESP32 e cabos numerados" loading="lazy" /></figure>
+      <figure><img src="/renders/faisca_estudio_acordes.jpg" alt="Teclas de acorde e partitura" loading="lazy" /></figure>
+    </div>
+    <p class="lp-line">O circuito fica à mostra. Cada cabo tem um número.</p>
+    <figure class="lp-img"><img src="/renders/faisca_terracota_lateral.jpg" alt="FAÍSCA-01 de lado" loading="lazy" /></figure>
+
+    <section class="lp-play" id="tocar">
+      <p class="lp-k">02 · toque aqui</p>
+      <div id="play"></div>
+    </section>
+
+    <figure class="lp-img"><img src="/renders/faisca_estudio_de_cima.jpg" alt="FAÍSCA-01 visto de cima" loading="lazy" /></figure>
+
+    <section class="lp-buy" id="pedido">
+      <p class="lp-k">03 · kit</p>
+      <p class="lp-price" data-price></p>
+      <p class="lp-small">todas as peças · monte em ~30 min · só uma chave philips</p>
+      <div class="lp-hero-act">
+        <a class="lp-btn" data-order href="#">pedir</a>
+        <a class="lp-btn ghost" href="/detalhes.html">montagem e lista de compras</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="lp-foot"><span>atrito</span><span>o atrito faz a faísca</span><span>2026</span></footer>
+  <script type="module" src="/src/landing.js"></script>
+</body>
+</html>

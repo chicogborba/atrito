@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+
+# renders: dependências e arquivos gerados
+tools/render/node_modules/
+tools/render/fonts/
+tools/render/*.glb
+tools/render/package*.json

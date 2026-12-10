@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Manual FAÍSCA-01</title>
+  <meta name="description" content="Manual de montagem do FAÍSCA-01 em 13 passos, sem solda." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles.css" />
+  <link rel="stylesheet" href="/src/manual.css" />
+</head>
+<body class="manual">
+  <header class="nav">
+    <a class="brand" href="/" aria-label="atrito — loja"><span data-logo></span></a>
+    <nav class="nav-links"><a href="/#produto">produto</a><a href="/#pecas">peças</a><a href="/#pedido">pedir</a></nav>
+    <button class="btn btn-line btn-sm" id="printBtn" type="button">imprimir</button>
+  </header>
+
+  <main class="m-shell">
+    <section class="m-view">
+      <div class="m-gl" id="mgl"></div>
+      <div class="m-step-n" id="stepN" aria-live="polite">01</div>
+      <aside class="m-callout" id="callout" aria-label="Peças deste passo"></aside>
+      <div class="m-milestone" id="milestone" hidden></div>
+      <div class="m-nav">
+        <button class="m-arrow" id="prev" aria-label="Passo anterior">←</button>
+        <ol class="m-dots" id="dots"></ol>
+        <button class="m-arrow" id="next" aria-label="Próximo passo">→</button>
+      </div>
+    </section>
+
+    <section class="m-text">
+      <p class="eyebrow" id="stepMeta">PASSO 1 DE 13</p>
+      <h1 id="stepTitle">A base</h1>
+      <p class="m-body" id="stepText"></p>
+      <p class="m-tip" id="stepTip" hidden></p>
+      <div class="m-tools">
+        <p class="eyebrow">VOCÊ VAI PRECISAR</p>
+        <ul>
+          <li>chave de fenda pequena e chave allen 2 mm (vêm no kit)</li>
+                    <li>um cabo USB-C e um carregador de celular</li>
+        </ul>
+      </div>
+      <details class="m-wiring">
+        <summary>Tabela de ligações completa</summary>
+        <div id="wiringTable"></div>
+      </details>
+    </section>
+  </main>
+
+  <div class="print-book" id="printBook" aria-hidden="true"></div>
+
+  <script type="module" src="/src/manual.js"></script>
+</body>
+</html>

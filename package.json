@@ -1,0 +1,21 @@
+{
+  "name": "atrito",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "atrito — kits de eletrônica sem solda. FAÍSCA-01: synth de encaixar.",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/gen-acrylic.mjs && vite build",
+    "preview": "vite preview",
+    "acrylic": "node scripts/gen-acrylic.mjs",
+    "test": "node tools/tests/smoke.mjs && node tools/tests/wires.mjs && node tools/tests/engine.mjs && node tools/tests/demo.mjs",
+    "render:export": "node tools/render/export.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.1"
+  }
+}
